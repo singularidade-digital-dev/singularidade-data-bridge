@@ -27,10 +27,10 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 
         <picocli.version>4.7.7</picocli.version>
-        <jackson.version>2.22.4</jackson.version>
+        <jackson.version>2.23.0</jackson.version>
         <slf4j.version>2.0.20</slf4j.version>
 
-        <postgres.version>42.7.14</postgres.version>
+        <postgres.version>42.7.15</postgres.version>
         <jaybird.version>6.0.7</jaybird.version>
         <ojdbc.version>23.6.0.24.10</ojdbc.version>
         <mssql.version>12.10.2.jre11</mssql.version>
