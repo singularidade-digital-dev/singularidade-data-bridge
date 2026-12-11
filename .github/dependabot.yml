@@ -16,6 +16,13 @@ updates:
     # SQL Server 13) already make five, so 5 would keep the next month's PRs out; 10 leaves room.
     open-pull-requests-limit: 10
     labels: [dependencies, java]
+    ignore:
+      # MySQL Connector/J 26.x only supports MySQL Server 8.4 and later (release notes of 26.10.0); 9.x
+      # still supports MySQL 8.0 servers. Decision of 11/12/2026 (PR #16 closed): stay on 9.x while the CLI
+      # may meet a MySQL 8.0 server, then remove this entry. Tested on 10/12/2026: 26.10.0 gave the same
+      # output as 9.7.0 on MySQL 8.4.13 and MariaDB 11.8.9, so staying costs nothing today.
+      - dependency-name: 'com.mysql:mysql-connector-j'
+        versions: ['>= 26']
     groups:
       # The drivers are how the CLI reads every database, and CI does not test them all: the Postgres
       # and Firebird ITs run against real containers, but Oracle, SQL Server and MySQL only have a
